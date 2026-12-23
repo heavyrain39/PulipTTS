@@ -89,3 +89,5 @@ The weights and code are licensed under [Apache-2.0](LICENSE), including commerc
 ## 문의 (Contact)
 
 Threads [@yakshawan](https://www.threads.com/@yakshawan)
+
+협업 모델: Gemini Helium / Claude Opus 5.6

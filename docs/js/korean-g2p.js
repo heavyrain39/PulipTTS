@@ -643,6 +643,30 @@
       .replace(/\s+/g, " ")
       .trim();
 
+    // Standalone Korean chat jamo & abbreviations (run abbreviations BEFORE single jamo!)
+    const chatMap = [
+      ["ㄱㅅ", " 감사 "], ["ㅈㅅ", " 죄송 "], ["ㅊㅋ", " 추카 "], ["ㅎㅇ", " 하이 "],
+      ["ㅂㅂ", " 바이바이 "], ["ㅃㅃ", " 바이바이 "], ["ㅇㅇ", " 응 "], ["ㄴㄴ", " 노노 "],
+      ["ㅇㅈ", " 인정 "], ["ㄱㅊ", " 괜찮아 "], ["ㅁㄹ", " 몰라 "], ["ㄱㄷ", " 기다려 "],
+    ];
+    for (const [abbr, spoken] of chatMap) {
+      s = s.replaceAll(abbr, spoken);
+    }
+    s = s.replace(/ㄷ{2,}/g, " 덜덜 ");
+    s = s.replace(/ㅋ{3,}/g, " 크크크 ");
+    s = s.replace(/ㅋ{2}/g, " 크크 ");
+    s = s.replace(/ㅋ/g, " 크 ");
+    s = s.replace(/ㅎ{2,}/g, " 흐흐 ");
+    s = s.replace(/ㅎ/g, " 흐 ");
+    s = s.replace(/ㅠ{2,}/g, " 유유 ");
+    s = s.replace(/ㅠ/g, " 유 ");
+    s = s.replace(/ㅜ{2,}/g, " 우우 ");
+    s = s.replace(/ㅜ/g, " 우 ");
+    s = s
+      .replace(/\s+([,.?!;:])/g, "$1")
+      .replace(/\s+/g, " ")
+      .trim();
+
     // Common Korean word-level pronunciation overrides (compounds with ㄴ-insertion etc.)
     s = s.replace(/풀잎/g, "풀립");
     s = s.replace(/나뭇잎/g, "나문닙");

@@ -171,6 +171,25 @@ def normalize(raw: str) -> str:
     s = re.sub(r"^\s*,\s*", "", s)
     s = re.sub(r"\s+,", ",", s)
     s = re.sub(r"\s+", " ", s).strip()
+    # 채팅 호환 자모·초성 줄임말 (약어를 단일 자모보다 먼저 치환)
+    for abbr, spoken in (
+        ("ㄱㅅ", " 감사 "), ("ㅈㅅ", " 죄송 "), ("ㅊㅋ", " 추카 "), ("ㅎㅇ", " 하이 "),
+        ("ㅂㅂ", " 바이바이 "), ("ㅃㅃ", " 바이바이 "), ("ㅇㅇ", " 응 "), ("ㄴㄴ", " 노노 "),
+        ("ㅇㅈ", " 인정 "), ("ㄱㅊ", " 괜찮아 "), ("ㅁㄹ", " 몰라 "), ("ㄱㄷ", " 기다려 "),
+    ):
+        s = s.replace(abbr, spoken)
+    s = re.sub(r"ㄷ{2,}", " 덜덜 ", s)
+    s = re.sub(r"ㅋ{3,}", " 크크크 ", s)
+    s = re.sub(r"ㅋ{2}", " 크크 ", s)
+    s = s.replace("ㅋ", " 크 ")
+    s = re.sub(r"ㅎ{2,}", " 흐흐 ", s)
+    s = s.replace("ㅎ", " 흐 ")
+    s = re.sub(r"ㅠ{2,}", " 유유 ", s)
+    s = s.replace("ㅠ", " 유 ")
+    s = re.sub(r"ㅜ{2,}", " 우우 ", s)
+    s = s.replace("ㅜ", " 우 ")
+    s = re.sub(r"\s+([,.?!;:])", r"\1", s)
+    s = re.sub(r"\s+", " ", s).strip()
     for word, spoken in _OVERRIDES:
         s = s.replace(word, spoken)
     s = re.sub(r"[^가-힣\s,.?!;:'\"()—…]", " ", s)

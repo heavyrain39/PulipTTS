@@ -3,7 +3,7 @@
 export const VOICES = [
   {
     key: "pulip", weight: 760,
-    hello: "안녕하세요! 풀잎TTS의 풀잎이에요. 제 목소리 잘 들리세요?",
+    hello: "안녕하세요! 풀잎TTS의 풀잎이에요. 듣고 싶은 말을 여기에 써보세요!",
     sky: ["#d3e88f", "#e9f1b4", "#fbf9e3", "#fffdf0"], glow: [0.06, 0.72],
     ink: "#17321c", accent: "#e8502f", name: "#ffffff",
     weather: [1.5, 1.3, 0.05, 0.42],

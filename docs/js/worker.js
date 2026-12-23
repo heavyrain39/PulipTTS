@@ -1,6 +1,6 @@
 // 합성은 전부 여기서 한다. 메인 스레드를 막지 않아 전환 모션이 끊기지 않는다.
 import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.wasm.min.mjs";
-import "./korean-g2p.js?v=2";
+import "./korean-g2p.js?v=3";
 
 const RATE = 24000;
 const MODEL = new URL("../assets/model.int8.onnx.gz", import.meta.url).href;

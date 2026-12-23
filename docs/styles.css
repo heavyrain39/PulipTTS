@@ -189,10 +189,11 @@ pre { overflow-x: auto; font: 400 clamp(12.5px, .98vw, 15px)/1.75 "Cascadia Code
 pre code { font: inherit; }
 pre em { font-style: normal; opacity: .68; }
 .fine { grid-column: 1 / -1; font-size: 14px; line-height: 1.65; max-width: 62em; opacity: .8; }
+.fine a { font-weight: 700; }
 
 @media (hover: hover) {
   .voices button:hover, .tools button:hover { opacity: 1; }
-  .top a:hover, .get > *:hover { opacity: .6; }
+  .top a:hover, .get > *:hover, .fine a:hover { opacity: .6; }
   .play:hover { transform: scale(1.1); }
 }
 .play:active { transform: scale(.94); }

@@ -85,3 +85,7 @@ PulipTTS is a free, open-source Korean text-to-speech model that runs entirely i
 One model holds three voices: Pulip, Seori and Baram. It reads numbers, dates, prices and common English words in Korean, and lets you adjust speed, pitch and intonation. [Try the demo](https://heavyrain39.github.io/PulipTTS/) or [download the model](https://github.com/heavyrain39/PulipTTS/releases). See the code samples above for JavaScript and Python.
 
 The weights and code are licensed under [Apache-2.0](LICENSE), including commercial use. The character illustrations are not; see [their terms](CHARACTER_ART.md). The voices were designed from text descriptions, with no recordings of real people. Please do not use them for impersonation, phishing or disinformation.
+
+## 문의 (Contact)
+
+Threads [@yakshawan](https://www.threads.com/@yakshawan)

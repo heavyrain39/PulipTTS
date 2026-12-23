@@ -15,6 +15,21 @@ const names = $$(".name").map((n) => [...n.children]);
 const whos = $$(".who");
 const radios = $$(".voices button");
 
+/* ── 사용 횟수: 정해 둔 이름만 한 번씩 센다. 입력한 문장은 넣지 않는다 ── */
+
+const counted = new Set();
+function count(name) {
+  if (counted.has(name) || !window.goatcounter?.count) return;
+  counted.add(name);
+  window.goatcounter.count({ path: name, title: name, event: true });
+}
+const OUT = {
+  "https://github.com/heavyrain39/PulipTTS": "GitHub 이동",
+  "https://github.com/heavyrain39/PulipTTS/releases": "모델 내려받기",
+  "https://www.threads.com/@yakshawan": "Threads 이동",
+};
+$$('a[target="_blank"]').forEach((a) => a.addEventListener("click", () => OUT[a.href] && count(OUT[a.href])));
+
 /* ── 대사 ─────────────────────────────────── */
 
 let spans = [];
@@ -90,6 +105,8 @@ function speak() {
   if (failed) { failed = false; play.style.setProperty("--p", 0); player.boot(); }
   text.blur();
   player.speak(text.value, opts());
+  count("재생");
+  if (![...LINES, ...VOICES.map((v) => v.hello)].includes(text.value)) count("직접 쓴 문장 재생");
 }
 
 function turn(i, dir) {
@@ -224,6 +241,7 @@ $("save").addEventListener("click", async () => {
   const key = VOICES[voice].key;
   const pcm = await player.speak(text.value, opts(), true);
   if (!pcm) return;
+  count("음성 저장");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(wav(pcm)); a.download = `${key}.wav`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -231,6 +249,7 @@ $("save").addEventListener("click", async () => {
 
 $("copy").addEventListener("click", async (e) => {
   await navigator.clipboard.writeText($("code").textContent);
+  count("코드 복사");
   e.target.textContent = "복사했습니다";
   setTimeout(() => (e.target.textContent = "코드 복사"), 1600);
 });

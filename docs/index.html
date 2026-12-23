@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>풀잎TTS</title>
+  <meta name="description" content="브라우저 안에서 말하는 무료 오픈소스 한국어 TTS. 풀잎, 서리, 바람의 목소리를 바로 들어 보세요.">
+  <meta property="og:title" content="풀잎TTS">
+  <meta property="og:description" content="브라우저 안에서 말하는 무료 오픈소스 한국어 TTS">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:url" content="https://heavyrain39.github.io/PulipTTS/">
+  <meta property="og:image" content="https://heavyrain39.github.io/PulipTTS/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="손을 흔드는 풀잎과 뒤에 크게 적힌 풀잎 글자">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#f4f6cf">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/wanteddev/wanted-sans@v1.0.3/packages/wanted-sans/fonts/webfonts/variable/split/WantedSansVariable.min.css">
+  <!-- 이름에 쓰는 여섯 글자만 받는다 -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@100..900&text=%ED%92%80%EC%9E%8E%EC%84%9C%EB%A6%AC%EB%B0%94%EB%9E%8C&display=block">
+  <link rel="preload" as="image" href="assets/pulip.webp">
+  <link rel="preload" as="image" href="assets/pulip_half.webp">
+  <link rel="preload" as="image" href="assets/pulip_closed.webp">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <main>
+    <section class="hero" id="hero" aria-label="목소리 듣기">
+      <header class="top">
+        <h1><a href="./" id="home" title="처음 화면으로">풀잎TTS</a> <span>브라우저 안에서 말하는 무료 오픈소스 한국어 TTS</span></h1>
+        <nav>
+          <a href="#use">사용법</a>
+          <a href="https://github.com/heavyrain39/PulipTTS" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </header>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <div class="name" data-i="0"><i>풀</i><i>잎</i></div>
+        <div class="name" data-i="1"><i>서</i><i>리</i></div>
+        <div class="name" data-i="2"><i>바</i><i>람</i></div>
+        <div class="who" data-i="0"><div class="sprite"><img src="assets/pulip.webp" alt="" draggable="false"><img class="blink" data-f="half" src="assets/pulip_half.webp" alt="" draggable="false" decoding="async" style="left:32.6823%;top:36.7839%;width:34.7005%;height:14.388%"><img class="blink" data-f="closed" src="assets/pulip_closed.webp" alt="" draggable="false" decoding="async" style="left:32.6823%;top:36.7839%;width:34.7005%;height:14.388%"></div></div>
+        <div class="who" data-i="1"><div class="sprite"><img src="assets/seori.webp" alt="" draggable="false"><img class="blink" data-f="half" src="assets/seori_half.webp" alt="" draggable="false" decoding="async" style="left:39.1276%;top:25.7812%;width:24.8047%;height:11.849%"><img class="blink" data-f="closed" src="assets/seori_closed.webp" alt="" draggable="false" decoding="async" style="left:39.1276%;top:25.7812%;width:24.8047%;height:11.849%"></div></div>
+        <div class="who" data-i="2"><div class="sprite"><img src="assets/baram.webp" alt="" draggable="false"><img class="blink" data-f="half" src="assets/baram_half.webp" alt="" draggable="false" decoding="async" style="left:41.862%;top:29.362%;width:30.6641%;height:15.1693%"><img class="blink" data-f="closed" src="assets/baram_closed.webp" alt="" draggable="false" decoding="async" style="left:41.862%;top:29.362%;width:30.6641%;height:15.1693%"></div></div>
+      </div>
+
+      <div class="panel" id="panel-lines" hidden></div>
+
+      <div class="panel" id="panel-tune" hidden>
+        <label><span>속도</span><input type="range" id="speed" min="0.75" max="1.35" step="0.05" value="1"><output></output></label>
+        <label><span>음높이</span><input type="range" id="pitch" min="-3" max="3" step="0.5" value="0"><output></output></label>
+        <label><span>억양</span><input type="range" id="range" min="0.6" max="1.4" step="0.05" value="1"><output></output></label>
+        <label><span>쉼</span><input type="range" id="pause" min="0.06" max="0.8" step="0.02" value="0.22"><output></output></label>
+      </div>
+
+      <div class="dock">
+        <div class="speech" id="speech">
+          <div class="mirror" id="mirror" aria-hidden="true"></div>
+          <textarea id="text" maxlength="320" rows="1" spellcheck="false" autocomplete="off"
+            aria-label="읽을 문장" placeholder="듣고 싶은 문장을 써 보세요"></textarea>
+        </div>
+
+        <div class="controls">
+          <div class="voices" role="radiogroup" aria-label="목소리">
+            <button type="button" role="radio" data-i="0">풀잎</button>
+            <button type="button" role="radio" data-i="1">서리</button>
+            <button type="button" role="radio" data-i="2">바람</button>
+          </div>
+          <button type="button" class="play" id="play" aria-label="듣기"><i></i></button>
+          <div class="tools">
+            <button type="button" id="open-lines" aria-expanded="false" aria-controls="panel-lines">예문</button>
+            <button type="button" id="open-tune" aria-expanded="false" aria-controls="panel-tune">조절</button>
+            <button type="button" id="save">저장</button>
+          </div>
+        </div>
+        <p class="status" id="status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="use" id="use" aria-label="사용법">
+      <div class="lead">
+        <p>6.6MB 모델 하나에 세 목소리가 들어 있습니다. 서버도 API 키도 필요 없고, 입력한 문장은 기기 밖으로 나가지 않습니다.</p>
+        <p class="get">
+          <a href="https://github.com/heavyrain39/PulipTTS/releases" target="_blank" rel="noopener">모델 내려받기</a>
+          <button type="button" id="copy">코드 복사</button>
+        </p>
+      </div>
+      <pre id="code"><code>const session = await ort.InferenceSession.create(
+  "pulip-tts-v1.0.0-int8.onnx"
+);
+const { ids, stress } = PulipG2P.phonemize("안녕하세요!");
+
+const i64 = (a) =&gt; BigInt64Array.from(a, BigInt);
+const f32 = (v) =&gt; new ort.Tensor("float32", [v], [1]);
+
+const { audio } = await session.run({
+  tokens: new ort.Tensor("int64", i64(ids), [1, ids.length]),
+  stress: new ort.Tensor("int64", i64(stress), [1, ids.length]),
+  voice: new ort.Tensor("int64", i64([0]), [1]), <em>// 0 풀잎, 1 서리, 2 바람</em>
+  speed: f32(1),
+  pitch_shift: f32(0),
+  pitch_range: f32(1),
+}); <em>// audio.data: 24kHz mono</em></code></pre>
+      <p class="fine">Apache-2.0 라이선스로 게임, 영상, 앱에 상업적으로 쓸 수 있습니다. 사칭, 피싱, 허위정보에는 쓰지 말아 주세요. 세 목소리는 글로 설계한 가상의 목소리이며 실존 인물의 음성을 쓰지 않았습니다. 캐릭터 그림은 이 라이선스에 포함되지 않습니다.</p>
+    </section>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

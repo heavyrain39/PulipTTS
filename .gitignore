@@ -1,0 +1,6 @@
+# Ignore OS / local temp artifacts
+.DS_Store
+Thumbs.db
+*.tmp
+*.wav
+__pycache__/
